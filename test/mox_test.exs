@@ -1074,7 +1074,7 @@ defmodule MoxTest do
         end
       end
 
-      {:ok, _} = Registry.start_link(keys: :unique, name: Registry.Test)
+      start_supervised!({Registry, keys: :unique, name: Registry.Test})
       name = {:via, Registry, {Registry.Test, :test_process}}
       {:ok, _} = GenServer.start_link(CalculatorServer, [], name: name)
 
@@ -1100,7 +1100,7 @@ defmodule MoxTest do
         end
       end
 
-      {:ok, _} = Registry.start_link(keys: :unique, name: Registry.Test)
+      start_supervised!({Registry, keys: :unique, name: Registry.Test})
       name = {:via, Registry, {Registry.Test, :test_process_lazy}}
 
       CalcMock
