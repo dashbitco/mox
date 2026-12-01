@@ -4,6 +4,11 @@ defmodule MoxTest do
   import Mox
   doctest Mox
 
+  # A test that sets global mode leaves it until the Mox server sees its
+  # process exit, which can come after the next test started. Start each
+  # test in private mode instead.
+  setup :set_mox_private
+
   @compile {:no_warn_undefined,
             [
               MyTrueMock,
