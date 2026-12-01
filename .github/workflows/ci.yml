@@ -8,7 +8,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       MIX_ENV: test
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -21,8 +21,8 @@ jobs:
               elixir: "1.15"
               otp: "24"
           - pair:
-              elixir: "1.19"
-              otp: "28"
+              elixir: "1.20"
+              otp: "29"
             lint: lint
     steps:
       - name: Check out this repository
