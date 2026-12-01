@@ -4,6 +4,11 @@ defmodule MoxTest do
   import Mox
   doctest Mox
 
+  # A test that sets global mode leaves it until the Mox server sees its
+  # process exit, which can come after the next test started. Start each
+  # test in private mode instead.
+  setup :set_mox_private
+
   @compile {:no_warn_undefined,
             [
               MyTrueMock,
@@ -1069,7 +1074,7 @@ defmodule MoxTest do
         end
       end
 
-      {:ok, _} = Registry.start_link(keys: :unique, name: Registry.Test)
+      start_supervised!({Registry, keys: :unique, name: Registry.Test})
       name = {:via, Registry, {Registry.Test, :test_process}}
       {:ok, _} = GenServer.start_link(CalculatorServer, [], name: name)
 
@@ -1095,7 +1100,7 @@ defmodule MoxTest do
         end
       end
 
-      {:ok, _} = Registry.start_link(keys: :unique, name: Registry.Test)
+      start_supervised!({Registry, keys: :unique, name: Registry.Test})
       name = {:via, Registry, {Registry.Test, :test_process_lazy}}
 
       CalcMock
