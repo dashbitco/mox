@@ -866,7 +866,7 @@ defmodule Mox do
   # Made public for testing.
   @doc false
   def __verify_on_exit__(pid) do
-    __verify_mock_or_all__(pid, :all)
+    verify_mock_or_all(pid, :all)
   after
     NimbleOwnership.cleanup_owner(@this, pid)
   end
@@ -877,7 +877,7 @@ defmodule Mox do
   """
   @spec verify!() :: :ok
   def verify! do
-    __verify_mock_or_all__(self(), :all)
+    verify_mock_or_all(self(), :all)
   end
 
   @doc """
@@ -886,12 +886,10 @@ defmodule Mox do
   @spec verify!(t()) :: :ok
   def verify!(mock) do
     validate_mock!(mock)
-    __verify_mock_or_all__(self(), mock)
+    verify_mock_or_all(self(), mock)
   end
 
-  # Made public for testing.
-  @doc false
-  def __verify_mock_or_all__(owner_pid, mock_or_all) do
+  defp verify_mock_or_all(owner_pid, mock_or_all) do
     all_expectations = NimbleOwnership.get_owned(@this, owner_pid, _default = %{}, @timeout)
 
     pending =
