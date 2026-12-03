@@ -718,14 +718,15 @@ defmodule MoxTest do
 
       verify_on_exit!()
 
-      # This replicates exactly what verify_on_exit/1 does, but it adds an assertion
-      # in there. There's no easy way to test that something gets raised in an on_exit
-      # callback.
+      # This overrides the on_exit callback registered by verify_on_exit!/1 to run
+      # the same function with assertions around it. There's no easy way to test that
+      # something gets raised in an on_exit callback.
       ExUnit.Callbacks.on_exit(Mox, fn ->
         assert_raise Mox.VerificationError, fn ->
-          Mox.__verify_mock_or_all__(pid, :all)
-          NimbleOwnership.cleanup_owner({:global, Mox.Server}, pid)
+          Mox.__verify_on_exit__(pid)
         end
+
+        assert NimbleOwnership.get_owned({:global, Mox.Server}, pid) == nil
       end)
 
       set_mox_private()

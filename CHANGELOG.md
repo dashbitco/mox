@@ -3,6 +3,7 @@
 ## Unreleased
 
 * Fix `Mox.allow/3` looping until the caller runs out of memory when the owner process is already dead or exits before the allowance is recorded.
+* Fix `Mox.verify_on_exit!/1` leaving the test process's expectations and allowances in the Mox server when verification fails.
 
 ## v1.3.2 (2026-09-11)
 

@@ -860,10 +860,15 @@ defmodule Mox do
     pid = self()
     NimbleOwnership.set_owner_to_manual_cleanup(@this, pid)
 
-    ExUnit.Callbacks.on_exit(Mox, fn ->
-      __verify_mock_or_all__(pid, :all)
-      NimbleOwnership.cleanup_owner(@this, pid)
-    end)
+    ExUnit.Callbacks.on_exit(Mox, fn -> __verify_on_exit__(pid) end)
+  end
+
+  # Made public for testing.
+  @doc false
+  def __verify_on_exit__(pid) do
+    __verify_mock_or_all__(pid, :all)
+  after
+    NimbleOwnership.cleanup_owner(@this, pid)
   end
 
   @doc """
